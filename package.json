@@ -1,0 +1,21 @@
+{
+  "name": "sudomakemeasub",
+  "private": true,
+  "description": "Front-end build for the Random Sub app: compiles src/*.ts and copies jQuery into public/javascripts",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build:ts && npm run build:vendor",
+    "build:ts": "tsc -p tsconfig.json",
+    "build:vendor": "node -e \"require('fs').copyFileSync('node_modules/jquery/dist/jquery.min.js', 'public/javascripts/jquery.min.js')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "jquery": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/jquery": "^4.0.1",
+    "typescript": "^7.1.2"
+  }
+}

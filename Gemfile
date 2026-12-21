@@ -1,6 +1,15 @@
-source "http://rubygems.org"
-gem 'sinatra'
-gem 'haml'
-gem 'coffee-script'
-gem 'therubyracer'
-gem 'sass'
+source "https://rubygems.org"
+
+ruby ">= 3.4"
+
+gem "sinatra", "~> 4.2"
+gem "haml", "~> 7.5"
+gem "sass-embedded", "~> 2.2"
+gem "puma", "~> 8.2"
+gem "rackup", "~> 2.3"
+
+group :test do
+  gem "minitest", "~> 6.1"
+  gem "rack-test", "~> 2.3"
+  gem "rake", "~> 13.4"
+end

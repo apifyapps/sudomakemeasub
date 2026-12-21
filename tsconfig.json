@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "moduleDetection": "auto",
+    "lib": ["es2022", "dom"],
+    "types": ["jquery"],
+    "strict": true,
+    "noImplicitReturns": true,
+    "rootDir": "src",
+    "outDir": "public/javascripts",
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*.ts"]
+}
