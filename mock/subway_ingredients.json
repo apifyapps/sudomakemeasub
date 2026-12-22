@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Avocado",
+    "image": "/mock/images/avocado.svg"
+  },
+  {
+    "name": "Capsicum",
+    "image": "/mock/images/capsicum.svg"
+  },
+  {
+    "name": "Carrots",
+    "image": "/mock/images/carrots.svg"
+  },
+  {
+    "name": "Cucumbers",
+    "image": "/mock/images/cucumbers.svg"
+  },
+  {
+    "name": "Lettuce",
+    "image": "/mock/images/lettuce.svg"
+  },
+  {
+    "name": "Onions",
+    "image": "/mock/images/onions.svg"
+  },
+  {
+    "name": "Spinach",
+    "image": "/mock/images/spinach.svg"
+  },
+  {
+    "name": "Jalapeno",
+    "image": "/mock/images/jalapeno.svg"
+  },
+  {
+    "name": "Olives",
+    "image": "/mock/images/olives.svg"
+  },
+  {
+    "name": "Pickles",
+    "image": "/mock/images/pickles.svg"
+  },
+  {
+    "name": "Tomato",
+    "image": "/mock/images/tomato.svg"
+  }
+]

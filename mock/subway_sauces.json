@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Habanero Hot Sauce",
+    "image": "/mock/images/habanero-hot-sauce.svg"
+  },
+  {
+    "name": "Blue Cheese Dressing",
+    "image": "/mock/images/blue-cheese-dressing.svg"
+  },
+  {
+    "name": "Smoky BBQ",
+    "image": "/mock/images/smoky-bbq.svg"
+  },
+  {
+    "name": "Chipotle Southwest",
+    "image": "/mock/images/chipotle-southwest.svg"
+  },
+  {
+    "name": "Mayonnaise",
+    "image": "/mock/images/mayonnaise.svg"
+  },
+  {
+    "name": "Garlic Aioli",
+    "image": "/mock/images/garlic-aioli.svg"
+  },
+  {
+    "name": "Sweet Onion",
+    "image": "/mock/images/sweet-onion.svg"
+  },
+  {
+    "name": "Honey Mustard",
+    "image": "/mock/images/honey-mustard.svg"
+  },
+  {
+    "name": "Ranch Dressing",
+    "image": "/mock/images/ranch-dressing.svg"
+  },
+  {
+    "name": "Tomato Sauce",
+    "image": "/mock/images/tomato-sauce.svg"
+  },
+  {
+    "name": "Spicy Mayo",
+    "image": "/mock/images/spicy-mayo.svg"
+  }
+]

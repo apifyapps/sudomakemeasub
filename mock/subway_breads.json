@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Wheat Bread",
+    "image": "/mock/images/wheat-bread.svg"
+  },
+  {
+    "name": "White Bread",
+    "image": "/mock/images/white-bread.svg"
+  },
+  {
+    "name": "Italian Herb & Cheese",
+    "image": "/mock/images/italian-herb-cheese.svg"
+  },
+  {
+    "name": "Malted Rye",
+    "image": "/mock/images/malted-rye.svg"
+  },
+  {
+    "name": "Plain Wrap",
+    "image": "/mock/images/plain-wrap.svg"
+  },
+  {
+    "name": "Multigrain Wrap",
+    "image": "/mock/images/multigrain-wrap.svg"
+  }
+]

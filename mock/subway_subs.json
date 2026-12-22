@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Italian B.M.T.",
+    "image": "/mock/images/italian-b-m-t.svg"
+  },
+  {
+    "name": "Veggie Delite",
+    "image": "/mock/images/veggie-delite.svg"
+  },
+  {
+    "name": "Chicken Teriyaki",
+    "image": "/mock/images/chicken-teriyaki.svg"
+  },
+  {
+    "name": "Meatball Marinara",
+    "image": "/mock/images/meatball-marinara.svg"
+  },
+  {
+    "name": "Subway Club",
+    "image": "/mock/images/subway-club.svg"
+  },
+  {
+    "name": "Tuna",
+    "image": "/mock/images/tuna.svg"
+  },
+  {
+    "name": "Steak & Cheese",
+    "image": "/mock/images/steak-cheese.svg"
+  },
+  {
+    "name": "Spicy Italian",
+    "image": "/mock/images/spicy-italian.svg"
+  },
+  {
+    "name": "Chicken Schnitzel",
+    "image": "/mock/images/chicken-schnitzel.svg"
+  },
+  {
+    "name": "Roast Beef",
+    "image": "/mock/images/roast-beef.svg"
+  }
+]

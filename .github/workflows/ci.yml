@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ruby:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.4', '4.0']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - run: bundle exec rake test
+      # Informational only: reports whether the live APIfy feeds and image
+      # hosts still work, without failing the build when a third-party site is down.
+      - name: Report live sources
+        if: matrix.ruby == '4.0'
+        run: bundle exec rake sources:check || echo "::warning::Some live sources are broken; see the log above."
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: test -s public/javascripts/app.js && test -s public/javascripts/jquery.min.js

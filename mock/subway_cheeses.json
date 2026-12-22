@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Natural Cheddar Cheese",
+    "image": "/mock/images/natural-cheddar-cheese.svg"
+  },
+  {
+    "name": "Mozzarella Cheese",
+    "image": "/mock/images/mozzarella-cheese.svg"
+  },
+  {
+    "name": "Old English Cheese",
+    "image": "/mock/images/old-english-cheese.svg"
+  }
+]
