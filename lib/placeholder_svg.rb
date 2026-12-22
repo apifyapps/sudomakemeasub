@@ -1,7 +1,6 @@
 require 'cgi'
 
-# Draws a simple labelled placeholder image, used for mock data images and for
-# images that fail to load (this replaces the shut-down placehold.it service).
+# Draws a simple labelled placeholder picture for the mock data.
 module PlaceholderSvg
   module_function
 

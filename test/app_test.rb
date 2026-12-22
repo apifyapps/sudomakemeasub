@@ -19,6 +19,7 @@ class RandomSubTest < Minitest::Test
     assert_includes body, '<title>Random Sub</title>'
     assert_includes body, 'src="/javascripts/app.js"'
     assert_includes body, 'src="/javascripts/jquery.min.js"'
+    assert_includes body, 'src="/javascripts/bootstrap.min.js"'
     # The page is rendered inside the layout, not escaped into it.
     assert_match(/<button[^>]*id="generate-random-sub"/, body)
     refute_includes body, '&lt;'

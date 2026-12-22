@@ -49,13 +49,12 @@ function chooseMultipleRandom<T>(array: T[], divisor: number): T[] {
 
 // APIfy answers with JSONP whose payload is a JSON-encoded string.
 // jQuery 4 no longer turns "callback=?" URLs into JSONP, so ask for it explicitly.
-function fetchItems(url: string): Promise<SubItem[]> {
-  const request: JQuery.jqXHR<string | SubItem[]> = $.ajax({ url, dataType: 'jsonp' });
-  return Promise.resolve(request).then(parseItems);
+function fetchItems(url: string): JQuery.jqXHR<string> {
+  return $.ajax({ url, dataType: 'jsonp' });
 }
-function parseItems(data: string | SubItem[]): SubItem[] {
-  return typeof data === 'string' ? (JSON.parse(data) as SubItem[]) : data;
-}
+
+// Each $.when argument is [data, statusText, jqXHR] for one request.
+type JsonpResponse = [string, JQuery.Ajax.SuccessTextStatus, JQuery.jqXHR<string>];
 
 // Choose Random Sub
 function chooseRandomSub(): RandomSubChoice {
@@ -111,30 +110,30 @@ $(() => {
   $('#generate-random-sub').text(getRandomNumber(100) % 3 === 0 ? title1 : title2);
 
   // Load subs data
-  void Promise.all([
+  $.when(
     fetchItems(subsUrl.names),
     fetchItems(subsUrl.breads),
     fetchItems(subsUrl.cheeses),
     fetchItems(subsUrl.ingredients),
     fetchItems(subsUrl.sauces),
-  ]).then(([names, breads, cheeses, ingredients, sauces]) => {
-    subs.names = names;
-    subs.breads = breads;
-    subs.cheeses = cheeses;
-    subs.ingredients = ingredients;
-    subs.sauces = sauces;
+  ).done((...responses: unknown[]) => {
+    const [names, breads, cheeses, ingredients, sauces] = responses as JsonpResponse[];
+    subs.names = JSON.parse(names[0]) as SubItem[];
+    subs.breads = JSON.parse(breads[0]) as SubItem[];
+    subs.cheeses = JSON.parse(cheeses[0]) as SubItem[];
+    subs.ingredients = JSON.parse(ingredients[0]) as SubItem[];
+    subs.sauces = JSON.parse(sauces[0]) as SubItem[];
     generateRandomSub();
   });
 
-  $('#generate-random-sub').on('click', () => {
+  $('#generate-random-sub').click(() => {
     generateRandomSub();
   });
 });
 
 // Called from the onError attribute on ingredient and sauce images.
-// placehold.it has shut down, so the placeholder is drawn by this app.
 function setDefaultImage(element: HTMLImageElement): boolean {
-  element.src = '/images/placeholder.svg?text=No%20Image';
+  element.src = 'http://placehold.it/120x120&text=No Image';
   element.onerror = null;
   return true;
 }

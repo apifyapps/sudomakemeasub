@@ -3,4 +3,5 @@
 public/stylesheets/*.css
 node_modules/
 # Built by `npm run build`
-public/javascripts/
+public/javascripts/app.js
+public/javascripts/jquery.min.js

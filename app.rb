@@ -54,9 +54,4 @@ class RandomSub < Sinatra::Base
     content_type 'image/svg+xml'
     PlaceholderSvg.render(params[:name].tr('-', ' '))
   end
-
-  get '/images/placeholder.svg' do
-    content_type 'image/svg+xml'
-    PlaceholderSvg.render(params[:text] || 'No Image')
-  end
 end

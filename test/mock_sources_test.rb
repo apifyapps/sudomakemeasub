@@ -45,12 +45,9 @@ class MockSourcesTest < Minitest::Test
     assert_match %r{\Aapplication/json}, last_response.content_type
   end
 
-  def test_mock_images_and_placeholder_are_svg
+  def test_mock_images_are_svg
     get '/mock/images/wheat-bread.svg'
     assert_match %r{\Aimage/svg\+xml}, last_response.content_type
     assert_includes last_response.body, 'wheat bread'
-
-    get '/images/placeholder.svg', text: '<No Image>'
-    assert_includes last_response.body, '&lt;No Image&gt;'
   end
 end
