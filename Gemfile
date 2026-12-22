@@ -1,7 +1,5 @@
 source "https://rubygems.org"
 
-ruby ">= 3.4"
-
 gem "sinatra", "~> 4.2"
 gem "haml", "~> 7.5"
 gem "sass-embedded", "~> 2.2"
