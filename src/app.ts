@@ -13,12 +13,17 @@ interface RandomSubChoice {
   sauces: SubItem[];
 }
 
+// The live feeds come from APIfy. Open the app with ?source=mock to use the
+// copies served by this app from mock/*.json instead (the live feeds are down).
+const useMockData = new URLSearchParams(window.location.search).get('source') === 'mock';
+const apiBaseUrl = useMockData ? '/mock/api' : 'http://apify.heroku.com/api';
+
 const subsUrl: Record<SubCategory, string> = {
-  names: 'http://apify.heroku.com/api/subway_subs.json',
-  breads: 'http://apify.heroku.com/api/subway_breads.json',
-  cheeses: 'http://apify.heroku.com/api/subway_cheeses.json',
-  ingredients: 'http://apify.heroku.com/api/subway_ingredients.json',
-  sauces: 'http://apify.heroku.com/api/subway_sauces.json',
+  names: `${apiBaseUrl}/subway_subs.json`,
+  breads: `${apiBaseUrl}/subway_breads.json`,
+  cheeses: `${apiBaseUrl}/subway_cheeses.json`,
+  ingredients: `${apiBaseUrl}/subway_ingredients.json`,
+  sauces: `${apiBaseUrl}/subway_sauces.json`,
 };
 const subs: Record<SubCategory, SubItem[]> = {
   names: [],
@@ -28,7 +33,8 @@ const subs: Record<SubCategory, SubItem[]> = {
   sauces: [],
 };
 let randomSub: RandomSubChoice | undefined;
-const imageBaseUrl = 'http://www.subway.com.au';
+// Mock items carry full image paths on this app; live items are paths on Subway's old site.
+const imageBaseUrl = useMockData ? '' : 'http://www.subway.com.au';
 
 // Random utils
 function getRandomNumber(maxValue: number): number {
@@ -126,8 +132,9 @@ $(() => {
 });
 
 // Called from the onError attribute on ingredient and sauce images.
+// placehold.it has shut down, so the placeholder is drawn by this app.
 function setDefaultImage(element: HTMLImageElement): boolean {
-  element.src = 'http://placehold.it/120x120&text=No Image';
+  element.src = '/images/placeholder.svg?text=No%20Image';
   element.onerror = null;
   return true;
 }
